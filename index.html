@@ -63,6 +63,20 @@ footer{border-top:1px solid var(--border);padding:38px 0 56px;color:var(--faint)
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ember)}
+
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(5,4,4,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.sheet[hidden]{display:none}
+.sheet-card{position:relative;width:100%;max-width:460px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px 30px 28px}
+.sheet-card h3{font-size:34px;line-height:1.12;margin:10px 0 22px}
+.sheet-x{position:absolute;top:10px;right:12px;width:44px;height:44px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer;line-height:1}
+.sheet-x:hover{color:var(--ember)}
+.sheet-actions{display:grid;gap:10px}
+.sheet-actions .btn{width:100%;min-height:48px;font-size:16px}
+.sheet-or{margin:22px 0 10px;color:var(--muted);font-size:14px}
+.sheet-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border);border-radius:10px;padding:6px 6px 6px 16px}
+.sheet-copy span{font-size:16px;color:var(--text);overflow-wrap:anywhere}
+.sheet-copy .btn{min-height:40px;cursor:pointer;font-family:inherit}
+.sheet-hint{margin-top:16px;color:var(--faint);font-size:13.5px}
 @media (max-width:820px){
   .steps,.stats{grid-template-columns:1fr}
   .split{grid-template-columns:1fr;gap:36px}
@@ -94,7 +108,7 @@ footer a:hover{color:var(--ember)}
       <h1 class="serif">The fitness game you can only win <em>in real life.</em></h1>
       <p class="lede">Forge is a game with one rule: the only way to level up is to do the real thing. Train, eat to your targets, sleep, recover. Your own data is the proof.</p>
       <a class="btn" href="#invite" data-mail="invite">Request an invite</a>
-      <p class="note">Opens an email to the Forge team. iPhone to follow.</p>
+      <p class="note">Write to the Forge team by Gmail, Outlook or any mail app. iPhone to follow.</p>
     </div>
   </div>
 
@@ -160,20 +174,57 @@ footer a:hover{color:var(--ember)}
 </footer>
 
 <noscript><p style="text-align:center;color:#8C847B;font-size:14px;padding:0 24px 40px">Turn on JavaScript to use the invite and contact buttons.</p></noscript>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="sheet-x" id="sheet-x" aria-label="Close">&times;</button>
+    <div class="eyebrow" id="sheet-eyebrow">Request an invite</div>
+    <h3 class="serif" id="sheet-title">How do you want to <em>write to us?</em></h3>
+    <div class="sheet-actions">
+      <a class="btn" id="go-gmail" target="_blank" rel="noopener">Open in Gmail</a>
+      <a class="btn ghost" id="go-outlook" target="_blank" rel="noopener">Open in Outlook.com</a>
+      <a class="btn ghost" id="go-app">Open my mail app</a>
+    </div>
+    <p class="sheet-or">Or copy the address and write from anywhere:</p>
+    <div class="sheet-copy"><span id="sheet-addr"></span><button class="btn ghost" id="copy-addr" type="button">Copy</button></div>
+    <p class="sheet-hint" id="sheet-hint">Tell us your name and whether you use Android or iPhone.</p>
+  </div>
+</div>
+
 <script>
-/* The address is assembled only when a person clicks, so it never appears in the page source for harvesters. */
+/* The address is assembled only after a person clicks, so it never appears in the page source for harvesters. */
 (function(){
   var p=["ofni","htlaeh-egrof","ia"];
   function r(x){return x.split("").reverse().join("")}
   function addr(){return r(p[0])+String.fromCharCode(64)+r(p[1])+String.fromCharCode(46)+r(p[2])}
-  var inviteBody="I'd like an invite to Forge.\n\nName:\nPhone type (Android or iPhone):";
-  document.querySelectorAll("[data-mail]").forEach(function(a){
-    a.addEventListener("click",function(e){
-      e.preventDefault();
-      var u="mai"+"lto:"+addr();
-      if(a.getAttribute("data-mail")==="invite"){u+="?subject="+encodeURIComponent("Forge invite request")+"&body="+encodeURIComponent(inviteBody)}
-      window.location.href=u;
-    });
+  var sheet=document.getElementById("sheet"), last=null;
+  function open(kind){
+    var invite=kind==="invite", a=addr();
+    var su=invite?"Forge invite request":"Forge enquiry";
+    var body=invite?"I'd like an invite to Forge.\n\nName:\nPhone type (Android or iPhone):":"";
+    var q="su="+encodeURIComponent(su)+"&body="+encodeURIComponent(body);
+    document.getElementById("sheet-eyebrow").textContent=invite?"Request an invite":"Contact us";
+    document.getElementById("sheet-hint").style.display=invite?"":"none";
+    document.getElementById("go-gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(a)+"&"+q;
+    document.getElementById("go-outlook").href="https://outlook.live.com/mail/0/deeplink/compose?to="+encodeURIComponent(a)+"&subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(body);
+    document.getElementById("go-app").href="mai"+"lto:"+a+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(body);
+    document.getElementById("sheet-addr").textContent=a;
+    document.getElementById("copy-addr").textContent="Copy";
+    sheet.hidden=false; document.body.style.overflow="hidden";
+    document.getElementById("go-gmail").focus();
+  }
+  function close(){sheet.hidden=true; document.body.style.overflow=""; if(last){last.focus()}}
+  document.querySelectorAll("[data-mail]").forEach(function(el){
+    el.addEventListener("click",function(e){e.preventDefault(); last=el; open(el.getAttribute("data-mail"))});
+  });
+  document.getElementById("sheet-x").addEventListener("click",close);
+  sheet.addEventListener("click",function(e){if(e.target===sheet){close()}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden){close()}});
+  document.getElementById("copy-addr").addEventListener("click",function(){
+    var a=addr(), b=this;
+    function done(){b.textContent="Copied"}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(done,function(){fallback()})}else{fallback()}
+    function fallback(){var t=document.createElement("textarea");t.value=a;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(t)}
   });
 })();
 </script>
