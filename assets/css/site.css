@@ -112,12 +112,13 @@ h2 {
     radial-gradient(120% 90% at 85% 15%, rgba(255, 90, 31, .22), transparent 60%),
     linear-gradient(160deg, #2a221d, #14110f 70%);
 }
+.photo picture { display: block; width: 100%; height: 100%; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Hero */
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero .photo { position: absolute; inset: 0; border-radius: 0; z-index: -2; }
-.hero .photo img { object-position: 70% 30%; }
+.hero .photo img { object-position: 72% 40%; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:

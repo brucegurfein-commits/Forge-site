@@ -52,7 +52,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
 
   <!-- 1. HERO -->
   <div class="hero" id="top">
-    <div class="photo"><img src="assets/img/hero.jpg" alt="" width="1920" height="1280" fetchpriority="high"></div>
+    <div class="photo"><picture><source type="image/webp" srcset="assets/img/hero-960.webp 960w, assets/img/hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/hero.jpg" alt="A lifter crouches over a loaded barbell in a dark gym, lit from the side." width="1920" height="1097" fetchpriority="high"></picture></div>
     <div class="wrap">
       <p class="eyebrow">A real-world fitness game</p>
       <h1>The fitness game you can only win <em>in real life.</em></h1>
@@ -112,19 +112,19 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
       </div>
       <div class="play-grid">
         <article class="play-card">
-          <div class="photo"><img src="assets/img/train.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="photo"><picture><source type="image/webp" srcset="assets/img/train-480.webp 480w, assets/img/train-800.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 270px"><img src="assets/img/train.jpg" alt="A woman, seen from behind, presses a barbell overhead in a gym." width="800" height="1000" loading="lazy"></picture></div>
           <div class="body"><h3>Train</h3><p>Put in the work, whatever your sport.</p></div>
         </article>
         <article class="play-card">
-          <div class="photo"><img src="assets/img/fuel.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="photo"><picture><source type="image/webp" srcset="assets/img/fuel-480.webp 480w, assets/img/fuel-800.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 270px"><img src="assets/img/fuel.jpg" alt="A plate of eggs, greens, avocado and vegetables on a wooden table." width="800" height="1000" loading="lazy"></picture></div>
           <div class="body"><h3>Fuel</h3><p>Follow your personal nutrition targets.</p></div>
         </article>
         <article class="play-card">
-          <div class="photo"><img src="assets/img/recover.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="photo"><picture><source type="image/webp" srcset="assets/img/recover-480.webp 480w, assets/img/recover-800.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 270px"><img src="assets/img/recover.jpg" alt="A person sits cross-legged, facing the morning sun." width="800" height="1000" loading="lazy"></picture></div>
           <div class="body"><h3>Recover</h3><p>Sleep well and take the rest days you need.</p></div>
         </article>
         <article class="play-card">
-          <div class="photo"><img src="assets/img/compete.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="photo"><picture><source type="image/webp" srcset="assets/img/compete-480.webp 480w, assets/img/compete-800.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 270px"><img src="assets/img/compete.jpg" alt="Two people train side by side with battle ropes." width="800" height="1000" loading="lazy"></picture></div>
           <div class="body"><h3>Compete</h3><p>Turn your consistency into points and compete with your community.</p></div>
         </article>
       </div>
@@ -141,7 +141,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
         <p>Create a group with your friends, gym, colleagues or fitness community. Earn points through real-world effort. Climb the leaderboard. Challenge each other to keep showing up.</p>
         <p>Groups have no membership limit, and you control what you share.</p>
         <p class="principle">We rank effort and participation. Never your body.</p>
-        <div class="photo community-photo"><img src="assets/img/group.jpg" alt="" width="1280" height="800" loading="lazy"></div>
+        <div class="photo community-photo"><picture><source type="image/webp" srcset="assets/img/group-640.webp 640w, assets/img/group-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 520px"><img src="assets/img/group.jpg" alt="A group of adults hold a balance pose together on a beach." width="1280" height="800" loading="lazy"></picture></div>
       </div>
       <div>
         <div class="mock wide">
@@ -164,7 +164,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
 
   <!-- CAMPAIGN BAND -->
   <div class="band">
-    <div class="photo"><img src="assets/img/grip.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+    <div class="photo"><picture><source type="image/webp" srcset="assets/img/grip-960.webp 960w, assets/img/grip-1920.webp 1920w" sizes="100vw"><img src="assets/img/grip.jpg" alt="A hand grips a loaded barbell." width="1920" height="960" loading="lazy"></picture></div>
     <div class="wrap">
       <p>You can’t buy consistency. <em>Earn it.</em></p>
     </div>
@@ -254,7 +254,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
       </div>
       <div>
         <div class="add">
-          <div class="photo"><img src="assets/img/meal.jpg" alt="" width="800" height="800" loading="lazy"></div>
+          <div class="photo"><picture><source type="image/webp" srcset="assets/img/meal-480.webp 480w, assets/img/meal-800.webp 800w" sizes="(max-width: 820px) 100vw, 260px"><img src="assets/img/meal.jpg" alt="A salmon fillet on a bed of vegetables on a dark plate." width="800" height="800" loading="lazy"></picture></div>
           <div class="sheet-body" role="img" aria-label="Illustrative review screen listing an estimated food breakdown with an edit option on each item and a Confirm action.">
             <div class="mock-top" style="margin-bottom:6px">
               <span class="mock-title">Review meal</span>
@@ -262,8 +262,8 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
             </div>
             <ul class="items" id="meal-items">
               <li><span>Salmon fillet<span class="edit">Edit</span></span><span>est. 150 g</span></li>
-              <li><span>Rice<span class="edit">Edit</span></span><span>est. 180 g</span></li>
-              <li><span>Vegetables<span class="edit">Edit</span></span><span>est. 120 g</span></li>
+                            <li><span>Mixed vegetables<span class="edit">Edit</span></span><span>est. 120 g</span></li>
+              <li><span>Lime wedge<span class="edit">Edit</span></span><span>est. 1</span></li>
             </ul>
             <div class="chips"><span class="chip on">Confirm</span><span class="chip">Correct</span></div>
           </div>
