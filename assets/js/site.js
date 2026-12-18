@@ -13,7 +13,7 @@
      request to the visitor's own mail app and never claims success.
      ------------------------------------------------------------------ */
   var FORM_ENDPOINT = "https://api.web3forms.com/submit";
-  var FORM_ACCESS_KEY = "";
+  var FORM_ACCESS_KEY = "58881c7c-7bf7-4a12-9bb0-7ff9c96e94b3";
 
   var $ = function (id) { return document.getElementById(id); };
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -182,20 +182,18 @@
       }
 
       submit.disabled = true; submit.textContent = "Sending\u2026";
-      fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          access_key: FORM_ACCESS_KEY,
-          subject: "Forge early access request",
-          from_name: "Forge website",
-          "First name": d.first_name,
-          email: d.email,
-          "Phone": d.phone,
-          "Wearable": d.wearable || "not given",
-          "18 or older": "yes",
-          "Product updates by email": d.marketing_consent ? "yes" : "no"
-        })
+      /* Sent as form data: a plain form post needs no cross-origin preflight. */
+      var data = new FormData();
+      data.append("access_key", FORM_ACCESS_KEY);
+      data.append("subject", "Forge early access request");
+      data.append("from_name", "Forge website");
+      data.append("First name", d.first_name);
+      data.append("email", d.email);
+      data.append("Phone", d.phone);
+      data.append("Wearable", d.wearable || "not given");
+      data.append("18 or older", "yes");
+      data.append("Product updates by email", d.marketing_consent ? "yes" : "no");
+      fetch(FORM_ENDPOINT, { method: "POST", body: data
       }).then(function (res) {
         if (res.status === 429) {
           status.className = "form-status bad";
