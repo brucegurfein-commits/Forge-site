@@ -19,7 +19,10 @@ access key. Set `FORM_ACCESS_KEY` at the top of `assets/js/site.js`. The key is
 public by design. Get one at web3forms.com by entering the receiving address.
 
 The success message appears only after the service answers with `success: true`.
-While the key is empty, the form falls back to the visitor's own mail app.
+If sending fails, the visitor sees an error and can try again.
+
+Browsers cache `site.js` and `site.css`. After changing either, raise the `?v=` number
+on their tags in the HTML files so visitors get the new copy.
 
 ## Deploy and roll back
 

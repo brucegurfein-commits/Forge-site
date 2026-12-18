@@ -9,8 +9,9 @@
      the inbox that owns FORM_ACCESS_KEY. The key is public by design and
      safe to keep in this file. Get one at web3forms.com by entering the
      address that should receive the requests.
-     While FORM_ACCESS_KEY is empty, the form falls back to handing the
-     request to the visitor's own mail app and never claims success.
+     The form shows success only after the service accepts the request.
+     When index.html changes this file's behaviour, raise the ?v= number on
+     its script tag so browsers fetch the new copy.
      ------------------------------------------------------------------ */
   var FORM_ENDPOINT = "https://api.web3forms.com/submit";
   var FORM_ACCESS_KEY = "58881c7c-7bf7-4a12-9bb0-7ff9c96e94b3";
@@ -118,7 +119,7 @@
   var form = $("access-form");
   if (form) {
     var status = $("form-status"), submit = $("access-submit");
-    var send = $("access-send"), done = $("access-done");
+    var done = $("access-done");
     var fields = {
       name: { el: $("first-name"), err: $("first-name-err"), test: function (v) { return v.trim().length > 0 && v.trim().length <= 80; }, msg: "Enter your first name." },
       email: { el: $("email"), err: $("email-err"), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) && v.length <= 254; }, msg: "Enter an email address like name@example.com." }
@@ -153,7 +154,7 @@
       return first ? null : d;
     };
     var show = function (panel) {
-      form.hidden = panel !== form; send.hidden = panel !== send; done.hidden = panel !== done;
+      form.hidden = panel !== form; done.hidden = panel !== done;
       if (panel !== form) { panel.setAttribute("tabindex", "-1"); panel.focus(); }
     };
 
@@ -163,23 +164,6 @@
       if ($("company").value) { return; } /* honeypot: filled only by bots */
       var d = validate();
       if (!d) { return; }
-
-      if (!FORM_ACCESS_KEY) {
-        var body = "I'd like early access to Forge.\n\n" +
-          "First name: " + d.first_name + "\n" +
-          "Email: " + d.email + "\n" +
-          "Phone: " + d.phone + "\n" +
-          "Wearable: " + (d.wearable || "not given") + "\n" +
-          "18 or older: yes\n" +
-          "Product updates by email: " + (d.marketing_consent ? "yes" : "no") + "\n";
-        var links = mailLinks("Forge early access request", body);
-        $("send-gmail").href = links.gmail;
-        $("send-outlook").href = links.outlook;
-        $("send-app").href = links.app;
-        $("send-addr").textContent = address();
-        show(send);
-        return;
-      }
 
       submit.disabled = true; submit.textContent = "Sending\u2026";
       /* Sent as form data: a plain form post needs no cross-origin preflight. */
@@ -211,8 +195,6 @@
         submit.disabled = false; submit.textContent = "Request early access";
       });
     });
-    $("send-back").addEventListener("click", function () { show(form); fields.name.el.focus(); });
-    $("send-copy").addEventListener("click", function () { copyText(address(), this); });
   }
 
   /* ---------- Contact dialog ---------- */
