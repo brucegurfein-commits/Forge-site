@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <script>
 /* A photo that fails to load is hidden, leaving its frame's gradient instead of a broken image. */
 document.addEventListener("error", function (e) { if (e.target.tagName === "IMG") { e.target.hidden = true; } }, true);
@@ -454,21 +454,6 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
           <p class="fine">We use these details only to manage early access. We do not ask for health measurements here. Read the <a href="privacy.html">privacy notice</a>.</p>
         </form>
 
-        <!-- Fallback, shown only while FORM_ACCESS_KEY in assets/js/site.js is empty. -->
-        <div class="done" id="access-send" hidden>
-          <p class="eyebrow">One more step</p>
-          <h3>Send your request by email.</h3>
-          <p>Your details are ready in a message addressed to the Forge team. Your request is made when you send that email.</p>
-          <div class="send-actions">
-            <a class="btn" id="send-gmail" target="_blank" rel="noopener">Open in Gmail</a>
-            <a class="btn ghost" id="send-outlook" target="_blank" rel="noopener">Open in Outlook.com</a>
-            <a class="btn ghost" id="send-app">Open my mail app</a>
-          </div>
-          <p class="fine">Or write to us from any mail account:</p>
-          <div class="copy-row"><span id="send-addr"></span><button class="btn ghost small" id="send-copy" type="button">Copy</button></div>
-          <p><button class="linkish" id="send-back" type="button">Change my details</button></p>
-        </div>
-
         <!-- Shown only after the form service confirms the request was accepted. -->
         <div class="done" id="access-done" hidden>
           <p class="eyebrow">Request received</p>
@@ -508,6 +493,6 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
   </div>
 </div>
 
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=3"></script>
 </body>
 </html>
