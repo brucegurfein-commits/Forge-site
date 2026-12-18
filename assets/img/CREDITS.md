@@ -4,19 +4,21 @@ All photographs come from Unsplash (images.unsplash.com) and are used under the
 Unsplash License: free for commercial use, no attribution required.
 https://unsplash.com/license
 
-Before the site goes live, open each source and confirm the licence and the
-photographer. The people shown are not Forge users.
+Each source page below was opened on 18 December 2026. Each carries the line
+"Free to use under the Unsplash License" and none is marked Unsplash+.
+The licence covers copyright only. It does not include model releases, so the
+people shown have not endorsed Forge and are not Forge users.
 
-| File      | Used for                 | Source image                                                        |
-|-----------|--------------------------|---------------------------------------------------------------------|
-| hero      | Hero background, social  | https://images.unsplash.com/photo-1605296867304-46d5465a13f1        |
-| train     | How to play: Train       | https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5        |
-| fuel      | How to play: Fuel        | https://images.unsplash.com/photo-1490645935967-10de6ba17061        |
-| recover   | How to play: Recover     | https://images.unsplash.com/photo-1506126613408-eca07ce68773        |
-| compete   | How to play: Compete     | https://images.unsplash.com/photo-1534258936925-c58bed479fcb        |
-| group     | Community                | https://images.unsplash.com/photo-1545205597-3d9d02c29597           |
-| grip      | Campaign band            | https://images.unsplash.com/photo-1549060279-7e168fcee0c2           |
-| meal      | Universal Add            | https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2        |
+| File    | Used for                | Photographer     | Source page |
+|---------|-------------------------|------------------|-------------|
+| hero    | Hero background, social | Anastase Maragos | https://unsplash.com/photos/shirtless-man-lifting-barbell-in-gym-9dzWZQWZMdE |
+| train   | How to play: Train      | John Arano       | https://unsplash.com/photos/woman-doing-weight-lifting-h4i9G-de7Po |
+| fuel    | How to play: Fuel       | Brooke Lark      | https://unsplash.com/photos/poached-egg-with-vegetables-and-tomatoes-on-blue-plate-jUPOXXRNdcA |
+| recover | How to play: Recover    | Jared Rice       | https://unsplash.com/photos/woman-doing-yoga-meditation-on-brown-parquet-flooring-NTyBbu66_SI |
+| compete | How to play: Compete    | Sven Mieke       | https://unsplash.com/photos/three-person-lifting-barbels-Lx_GDv7VA9M |
+| group   | Community               | Kaylee Garrett   | https://unsplash.com/photos/five-woman-standing-on-seashore-GaprWyIw66o |
+| grip    | Campaign band           | yousef samuil    | https://unsplash.com/photos/a-persons-hand-holding-a-barbell-in-the-dark-W10jYz7dMyo |
+| meal    | Universal Add           | Caroline Attwood | https://unsplash.com/photos/grilled-fish-cooked-vegetables-and-fork-on-plate-bpPTlXWTOvg |
 
 Each photo is cropped and resized. The hero is extended with black on the left
 to leave room for the headline. `social.jpg` (1200 x 630) is composed from the

@@ -14,15 +14,12 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 ## Early-access form
 
-`FORM_ENDPOINT` at the top of `assets/js/site.js` is empty, so the form validates the
-details and hands them to the visitor's own mail app. It never shows the success
-message in that mode.
+The form posts to Web3Forms, which emails each request to the inbox that owns the
+access key. Set `FORM_ACCESS_KEY` at the top of `assets/js/site.js`. The key is
+public by design. Get one at web3forms.com by entering the receiving address.
 
-To store requests on a server, set `FORM_ENDPOINT` to a URL that accepts a JSON POST
-with `first_name`, `email`, `phone`, `wearable`, `adult` and `marketing_consent`.
-The server must validate, rate-limit and handle duplicates: answer 2xx once the
-request is stored, 409 for an email already on the list and 429 when rate-limited.
-The success message appears only after a 2xx answer.
+The success message appears only after the service answers with `success: true`.
+While the key is empty, the form falls back to the visitor's own mail app.
 
 ## Deploy and roll back
 
@@ -34,5 +31,6 @@ Merging to `main` publishes the site. To roll back, revert the merge commit on `
 - The five category names on the hexagons (Train, Fuel, Sleep, Recover, Move) are placeholders.
 - Replace the illustrative screens with approved product captures.
 - Leaderboard ordering by points is illustrative; confirm the real ranking rules.
+- Set `FORM_ACCESS_KEY` so the form sends by itself.
 - Privacy notice and terms need review, and a legal entity name once confirmed.
 - Founder portrait and documentary photos.
