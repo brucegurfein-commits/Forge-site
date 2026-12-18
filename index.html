@@ -124,7 +124,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
           <div class="body"><h3>Recover</h3><p>Sleep well and take the rest days you need.</p></div>
         </article>
         <article class="play-card">
-          <div class="photo"><picture><source type="image/webp" srcset="assets/img/compete-480.webp 480w, assets/img/compete-800.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 270px"><img src="assets/img/compete.jpg" alt="Two people train side by side with battle ropes." width="800" height="1000" loading="lazy"></picture></div>
+          <div class="photo"><picture><source type="image/webp" srcset="assets/img/compete-480.webp 480w, assets/img/compete-800.webp 800w" sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 270px"><img src="assets/img/compete.jpg" alt="People squat with barbells in a gym." width="800" height="1000" loading="lazy"></picture></div>
           <div class="body"><h3>Compete</h3><p>Turn your consistency into points and compete with your community.</p></div>
         </article>
       </div>
@@ -164,7 +164,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
 
   <!-- CAMPAIGN BAND -->
   <div class="band">
-    <div class="photo"><picture><source type="image/webp" srcset="assets/img/grip-960.webp 960w, assets/img/grip-1920.webp 1920w" sizes="100vw"><img src="assets/img/grip.jpg" alt="A hand grips a loaded barbell." width="1920" height="960" loading="lazy"></picture></div>
+    <div class="photo"><picture><source type="image/webp" srcset="assets/img/grip-960.webp 960w, assets/img/grip-1920.webp 1920w" sizes="100vw"><img src="assets/img/grip.jpg" alt="A hand grips a dumbbell in low light." width="1920" height="960" loading="lazy"></picture></div>
     <div class="wrap">
       <p>You can’t buy consistency. <em>Earn it.</em></p>
     </div>
@@ -454,7 +454,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
           <p class="fine">We use these details only to manage early access. We do not ask for health measurements here. Read the <a href="privacy.html">privacy notice</a>.</p>
         </form>
 
-        <!-- Shown while no storage endpoint is configured: the visitor sends the request from their own mail. -->
+        <!-- Fallback, shown only while FORM_ACCESS_KEY in assets/js/site.js is empty. -->
         <div class="done" id="access-send" hidden>
           <p class="eyebrow">One more step</p>
           <h3>Send your request by email.</h3>
@@ -469,7 +469,7 @@ document.addEventListener("error", function (e) { if (e.target.tagName === "IMG"
           <p><button class="linkish" id="send-back" type="button">Change my details</button></p>
         </div>
 
-        <!-- Shown only after the storage endpoint confirms the request is saved. -->
+        <!-- Shown only after the form service confirms the request was accepted. -->
         <div class="done" id="access-done" hidden>
           <p class="eyebrow">Request received</p>
           <h3>You’re on the early-access list.</h3>

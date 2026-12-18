@@ -5,13 +5,15 @@
 
   /* ------------------------------------------------------------------
      CONFIGURATION
-     FORM_ENDPOINT: URL of the server that stores early-access requests.
-     It must accept a JSON POST, validate and rate-limit on the server,
-     answer 2xx once the request is stored and 409 for an email that is
-     already on the list. While it is empty, the form hands the request
-     to the visitor's own mail app instead, and never claims success.
+     Early-access requests are sent by Web3Forms, which emails each one to
+     the inbox that owns FORM_ACCESS_KEY. The key is public by design and
+     safe to keep in this file. Get one at web3forms.com by entering the
+     address that should receive the requests.
+     While FORM_ACCESS_KEY is empty, the form falls back to handing the
+     request to the visitor's own mail app and never claims success.
      ------------------------------------------------------------------ */
-  var FORM_ENDPOINT = "";
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var FORM_ACCESS_KEY = "58881c7c-7bf7-4a12-9bb0-7ff9c96e94b3";
 
   var $ = function (id) { return document.getElementById(id); };
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -162,7 +164,7 @@
       var d = validate();
       if (!d) { return; }
 
-      if (!FORM_ENDPOINT) {
+      if (!FORM_ACCESS_KEY) {
         var body = "I'd like early access to Forge.\n\n" +
           "First name: " + d.first_name + "\n" +
           "Email: " + d.email + "\n" +
@@ -180,23 +182,31 @@
       }
 
       submit.disabled = true; submit.textContent = "Sending\u2026";
-      fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(d)
+      /* Sent as form data: a plain form post needs no cross-origin preflight. */
+      var data = new FormData();
+      data.append("access_key", FORM_ACCESS_KEY);
+      data.append("subject", "Forge early access request");
+      data.append("from_name", "Forge website");
+      data.append("First name", d.first_name);
+      data.append("email", d.email);
+      data.append("Phone", d.phone);
+      data.append("Wearable", d.wearable || "not given");
+      data.append("18 or older", "yes");
+      data.append("Product updates by email", d.marketing_consent ? "yes" : "no");
+      fetch(FORM_ENDPOINT, { method: "POST", body: data
       }).then(function (res) {
-        if (res.ok) { form.reset(); show(done); return; }
-        if (res.status === 409) {
-          status.textContent = "This email is already on the early-access list. There is nothing more to do.";
-        } else if (res.status === 429) {
+        if (res.status === 429) {
           status.className = "form-status bad";
           status.textContent = "Too many requests from this connection. Wait a few minutes, then try again.";
-        } else {
-          throw new Error("HTTP " + res.status);
+          return;
         }
+        return res.json().then(function (out) {
+          if (!res.ok || !out || out.success !== true) { throw new Error("HTTP " + res.status); }
+          form.reset(); show(done);
+        });
       }).catch(function () {
         status.className = "form-status bad";
-        status.textContent = "We could not save your request. Check your connection and select Request early access again.";
+        status.textContent = "We could not send your request. Check your connection and select Request early access again.";
       }).then(function () {
         submit.disabled = false; submit.textContent = "Request early access";
       });
