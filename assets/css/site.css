@@ -347,6 +347,12 @@ h2 {
 .sheet-card h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.12; margin: 10px 0 8px; }
 .sheet-x { position: absolute; top: 8px; right: 10px; width: 44px; height: 44px; background: none; border: 0; color: var(--muted); font-size: 28px; cursor: pointer; line-height: 1; }
 
+/* Thank-you page */
+.thanks { max-width: 760px; padding-top: 96px; padding-bottom: 120px; }
+.thanks h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 80px); line-height: 1.04; margin: 14px 0 22px; }
+.thanks .lede { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); max-width: 52ch; }
+.thanks .sign { font-family: var(--serif); font-size: 26px; color: var(--gold); margin: 28px 0 40px; }
+
 /* Legal pages */
 .legal { max-width: 760px; padding-top: 72px; padding-bottom: 96px; }
 .legal h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 12px 0 10px; }
