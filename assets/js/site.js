@@ -187,6 +187,7 @@
         return res.json().then(function (out) {
           if (!res.ok || !out || out.success !== true) { throw new Error("HTTP " + res.status); }
           form.reset(); show(done);
+          window.location.assign("thank-you.html");
         });
       }).catch(function () {
         status.className = "form-status bad";
