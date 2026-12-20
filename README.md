@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 - `privacy.html`, `terms.html`: legal pages linked from the footer and the form.
 - `assets/css/site.css`: design tokens (top of file) and all styles.
 - `assets/js/site.js`: navigation, morning reveal, scoring demo, early-access form, contact dialog.
-- `assets/img/`: photos in WebP and JPEG, the social image, and `CREDITS.md` with sources and licences.
+- `assets/img/`: the logo mark and icons, photos in WebP and JPEG, the social image, and `CREDITS.md` with sources and licences.
 - `robots.txt`, `sitemap.xml`.
 
 ## Early-access form

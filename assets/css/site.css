@@ -84,10 +84,10 @@ h2 {
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
 .brand {
-  display: flex; align-items: center; gap: 12px; text-decoration: none;
+  display: flex; align-items: center; gap: 8px; text-decoration: none;
   font-weight: 600; letter-spacing: .34em; font-size: 15px; min-height: 44px;
 }
-.brand svg { width: 30px; height: 34px; flex: none; }
+.brand img { width: 44px; height: 44px; flex: none; }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav a:not(.btn) {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
@@ -338,7 +338,8 @@ h2 {
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .site-footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer a:hover { color: var(--orange-hi); }
-.site-footer .tagline { font-family: var(--serif); font-size: 19px; color: var(--text); flex-basis: 100%; }
+.site-footer .tagline { font-family: var(--serif); font-size: 19px; color: var(--text); flex-basis: 100%; display: flex; align-items: center; gap: 12px; }
+.site-footer .tagline img { width: 56px; height: 56px; flex: none; }
 
 /* Contact dialog */
 .sheet { position: fixed; inset: 0; z-index: 30; background: rgba(5, 4, 4, .8); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
