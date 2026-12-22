@@ -339,6 +339,9 @@ h2 {
 .site-footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer a:hover { color: var(--orange-hi); }
 .site-footer .tagline { font-family: var(--serif); font-size: 19px; color: var(--text); flex-basis: 100%; display: flex; align-items: center; gap: 12px; }
+.site-footer .legal-links { flex-basis: 100%; font-size: 11px; color: #6F675F; margin-top: 4px; }
+.site-footer .legal-links a { color: #8C847B; min-height: 0; padding: 14px 0; }
+.site-footer .legal-links a:hover, .site-footer .legal-links a:focus-visible { color: var(--text); text-decoration: underline; }
 .site-footer .tagline img { width: 56px; height: 56px; flex: none; }
 
 /* Contact dialog */
@@ -356,7 +359,9 @@ h2 {
 /* Legal pages */
 .legal { max-width: 760px; padding-top: 72px; padding-bottom: 96px; }
 .legal h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 12px 0 10px; }
-.legal h2 { font-size: 30px; margin: 40px 0 10px; }
+.legal h2 { font-size: 26px; margin: 36px 0 8px; }
+.legal .small { font-size: 14px; }
+.legal a { text-decoration-color: var(--orange); }
 .legal p, .legal li { color: var(--muted); }
 .legal p + p, .legal ul { margin-top: 12px; }
 .legal ul { padding-left: 22px; }
